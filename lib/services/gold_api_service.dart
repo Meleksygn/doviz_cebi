@@ -11,7 +11,8 @@ class GoldApiService {
   /// Ons altının USD fiyatı (XAU/USD).
   Future<double> fetchOunceUsd() async {
     final uri = Uri.https('api.gold-api.com', '/price/XAU');
-    final res = await _client.get(uri);
+    // API, Dart'ın varsayılan User-Agent'ına 429 dönüyor
+    final res = await _client.get(uri, headers: {'User-Agent': 'DovizCebi/1.0'});
     if (res.statusCode != 200) {
       throw Exception('Altın servisi hatası: ${res.statusCode}');
     }

@@ -1,17 +1,44 @@
-# doviz_cebi
+# Döviz & Altın Cebi
 
-A new Flutter project.
+Okul ödevi için geliştirilmiş Flutter uygulaması. Güncel döviz kurlarını ve
+gram altın fiyatını gösterir, para birimi çevirisi yapar ve son 30 günün kur
+grafiğini çizer.
 
-## Getting Started
+## Sayfalar
 
-This project is a starting point for a Flutter application.
+1. **Kurlar** — USD, EUR, GBP, CHF, JPY ve gram altının TL karşılığı.
+   Aşağı çekerek yenilenebilir; karta dokununca grafiğe gider.
+2. **Çevirici** — İki para birimi arasında anlık çeviri, swap butonu ile yön
+   değiştirme.
+3. **Grafik** — Seçilen kurun son 30 günlük TL grafiği; en düşük, en yüksek
+   ve değişim yüzdesi.
 
-A few resources to get you started if this is your first Flutter project:
+## Kullanılan API'ler
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- [Frankfurter](https://frankfurter.dev) — döviz kurları (anlık + geçmiş),
+  ücretsiz, API key gerektirmez.
+- [gold-api.com](https://gold-api.com) — ons altın fiyatı (XAU/USD),
+  ücretsiz, API key gerektirmez. Gram altın TL fiyatı uygulama içinde
+  hesaplanır: `ons USD / 31.1035 × USD/TRY`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Çalıştırma
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Testler
+
+```bash
+flutter test                 # birim + widget testleri
+flutter drive \
+  --driver=test_driver/integration_test.dart \
+  --target=integration_test/app_test.dart    # gerçek API ile uçtan uca test
+```
+
+## Ekran Görüntüleri
+
+| Kurlar | Çevirici | Grafik |
+|--------|----------|--------|
+| ![Kurlar](screenshots/1_kurlar.png) | ![Çevirici](screenshots/2_cevirici.png) | ![Grafik](screenshots/3_grafik.png) |
